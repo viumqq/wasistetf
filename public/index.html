@@ -101,6 +101,19 @@ details>div{padding:0 0 20px}
 .id small{color:var(--mut);font-size:13px}.id b{font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
 .id:hover{border-color:var(--ink)}.id.ok{border-color:var(--y);background:var(--y);color:#111}.id.ok small{color:#111}
 summary small{display:block;font-size:14px;font-weight:500;color:var(--mut);margin-top:2px}
+.cmp{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.cr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:14px;align-items:center;margin:14px 0}
+.cl b{display:block;font-size:18px}.cl span{font-size:13px;color:var(--mut);line-height:1.3;display:block}
+.ct{position:relative;height:48px;background:repeating-linear-gradient(45deg,rgba(232,37,26,.18) 0 6px,transparent 6px 12px);border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(232,37,26,.5)}
+.cr:first-of-type .ct{background:none;box-shadow:none}
+.cb{display:flex;height:100%;width:0;border-radius:12px;overflow:hidden;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.cmp.on .cb{width:var(--w)}
+.cb .pay{background:var(--line);flex:none}.cb .gain{background:var(--y);flex:1}
+.gap{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-weight:800;color:#e8251a;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .4s 1.1s}
+.cmp.on .gap{opacity:1}
+.cv{font-weight:800;font-size:clamp(20px,3vw,28px);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:5.5em}
+.big65{font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.25;margin:20px 0 8px;letter-spacing:-.01em}
+@media(max-width:600px){.cr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.cr .ct{grid-column:1/-1;grid-row:2}.cv{min-width:0}}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--con);margin:0 6px 6px 0}
 .risk{display:inline-flex;gap:3px;vertical-align:middle;margin-left:8px}.risk i{width:10px;height:10px;border-radius:2px;background:var(--line)}.risk i.on{background:var(--ink)}
 /* Quiz */
@@ -201,6 +214,15 @@ footer{font-size:15px}footer a{color:#eeeee9}
 <div class="card"><h3>Ausschüttend (Dist) oder thesaurierend (Acc)?</h3><p>Ausschüttend (Dist, Dis oder D) zahlt Dividenden aufs Konto. Thesaurierend (Acc oder C) legt sie automatisch wieder an, das ist für den Vermögensaufbau meist bequemer.</p></div>
 <div class="card"><h3>TER</h3><p>Die laufenden Kosten pro Jahr. Bei Welt-ETFs sind 0,1 bis 0,25 % üblich. Aktiv gemanagte Fonds bei der Hausbank kosten dagegen oft 1,5 bis 2 % im Jahr, dazu kommen bis zu 5 % Ausgabeaufschlag auf jede Einzahlung. Bei 200 € im Monat über 30 Jahre und 7 % Rendite vor Kosten sind das am Ende rund <b>225.000 € mit dem ETF</b> gegenüber <b>rund 160.000 € mit dem Bankfonds</b>, also etwa 65.000 € Unterschied.</p></div>
 <div class="card"><h3>Physisch oder synthetisch?</h3><p>Physisch kauft die Aktien wirklich. Synthetisch bildet den Index per Tauschgeschäft nach. Beides ist reguliert und als Sondervermögen geschützt.</p></div>
+</div>
+<div class="cmp" id="cmp">
+<h3>ETF oder Bankfonds: Was bleibt nach 30 Jahren?</h3>
+<p class="sm mut" style="margin-bottom:18px">200 € im Monat, 30 Jahre lang, 7 % Rendite pro Jahr vor Kosten. Du zahlst in beiden Fällen <b>72.000 €</b> ein.</p>
+<div class="cr"><div class="cl"><b>ETF</b><span>0,2 % Kosten pro Jahr</span></div><div class="ct"><div class="cb" style="--w:100%"><i class="pay" style="width:31.9%"></i><i class="gain"></i></div></div><div class="cv">225.000 €</div></div>
+<div class="cr"><div class="cl"><b>Bankfonds</b><span>1,8 % Kosten + 5 % Ausgabeaufschlag</span></div><div class="ct"><div class="cb" style="--w:71.2%"><i class="pay" style="width:44.9%"></i><i class="gain"></i></div><div class="gap">−65.000 €</div></div><div class="cv">160.000 €</div></div>
+<div class="legend" style="margin-top:10px"><span><i style="background:var(--line)"></i>Deine Einzahlungen 72.000 €</span><span><i style="background:var(--y)"></i>Erträge</span><span><i style="background:repeating-linear-gradient(45deg,#e8251a 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px #e8251a"></i>an die Bank verloren</span></div>
+<p class="big65">Rund <mark>65.000 €</mark> mehr mit dem ETF. Fast so viel, wie du insgesamt eingezahlt hast.</p>
+<p class="sm mut" style="margin:0">Vereinfachte Beispielrechnung ohne Steuern und Inflation. Typische Kosten aktiver Fonds laut Finanztip und Stiftung Warentest.</p>
 </div>
 </div></section>
 
@@ -321,6 +343,8 @@ const mb=$('#mbtn'),ln=$('#links');const setM=o=>{mb.setAttribute('aria-expanded
 mb.addEventListener('click',()=>setM(mb.getAttribute('aria-expanded')!=='true'));ln.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
 
+/* Vergleich ETF vs Bankfonds */
+const cmp=$('#cmp');if(reduce||!('IntersectionObserver' in window))cmp.classList.add('on');else{const cmpIo=new IntersectionObserver(es=>{if(es[0].isIntersecting){cmp.classList.add('on');cmpIo.disconnect()}},{threshold:.4});cmpIo.observe(cmp)}
 /* Quiz */
 const Q=[
 ['Wie lange kannst du das Geld liegen lassen?',[['Weniger als 5 Jahre',0],['5 bis 15 Jahre',1],['Mehr als 15 Jahre',2]],'h'],
