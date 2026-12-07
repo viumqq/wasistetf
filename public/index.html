@@ -24,7 +24,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0 0 .4em;font-weight:800;letter-spacing:-.02em}
+h1,h2,h3{line-height:1.05;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;text-wrap:balance;margin:0 0 .4em;font-weight:800;letter-spacing:-.02em}
 h1{font-size:clamp(36px,7vw,60px)}h2{font-size:clamp(30px,5vw,46px)}h3{font-size:21px;letter-spacing:-.01em}
 p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
@@ -40,6 +40,13 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
 .links a{flex:none;text-decoration:none;padding:10px 12px;font-size:15px;font-weight:500;border-radius:999px;min-height:44px;display:flex;align-items:center}
 .links a:hover,.links a:focus-visible{background:var(--con)}
+.mbtn{display:none;margin-left:auto;width:48px;height:48px;border:2px solid var(--ink);border-radius:14px;background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.mbtn span{display:block;width:22px;height:2.5px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}
+.mbtn[aria-expanded=true]{background:var(--y);border-color:var(--y)}.mbtn[aria-expanded=true] span{background:#111}
+.mbtn[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.mbtn[aria-expanded=true] span:nth-child(2){opacity:0}.mbtn[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:820px){.mbtn{display:flex}.logo{font-size:24px}
+ .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;box-shadow:0 16px 30px rgba(0,0,0,.12)}
+ .links.open{display:flex}.links a{font-size:19px;font-weight:700;padding:14px 8px;border-radius:0;border-bottom:1px solid var(--line)}.links a:last-child{border-bottom:0}}
 #prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--y);width:0}
 /* Buttons & Controls */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700 ;font-size:16px;line-height:1;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .15s}
@@ -78,6 +85,13 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:28px;font-weight:400;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details>div{padding:0 0 20px}
+.ex{background:var(--con2);border-radius:16px;padding:16px;margin:4px 0 14px}
+.ex .nm{font-weight:800;font-size:17px;line-height:1.3;margin-bottom:10px}
+.ids{display:flex;flex-wrap:wrap;gap:8px}
+.id{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.id small{color:var(--mut);font-size:13px}.id b{font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+.id:hover{border-color:var(--ink)}.id.ok{border-color:var(--y);background:var(--y);color:#111}.id.ok small{color:#111}
+summary small{display:block;font-size:14px;font-weight:500;color:var(--mut);margin-top:2px}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--con);margin:0 6px 6px 0}
 .risk{display:inline-flex;gap:3px;vertical-align:middle;margin-left:8px}.risk i{width:10px;height:10px;border-radius:2px;background:var(--line)}.risk i.on{background:var(--ink)}
 /* Quiz */
@@ -89,7 +103,7 @@ details>div{padding:0 0 20px}
 .res h3{font-size:clamp(26px,4vw,34px)}
 .alloc{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:16px 0 8px;font-weight:700;font-size:14px}
 .alloc div{display:flex;align-items:center;justify-content:center;color:#111;white-space:nowrap;overflow:hidden}
-canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+canvas#cf{display:none;position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 /* Rechner */
 .calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
@@ -124,14 +138,15 @@ footer{font-size:15px}footer a{color:#eeeee9}
 .toast.on{transform:translate(-50%,0)}
 @media(max-width:860px){.hero,.calc{grid-template-columns:minmax(0,1fr)}.out{position:static}
  .br{grid-template-columns:44px minmax(0,1fr) auto;row-gap:10px}.br .c{grid-column:2/4}.br .c.z{grid-column:2/3}.br .go{grid-column:1/-1}.br .go .btn{width:100%}}
-@media(max-width:600px){.links a{padding:10px 9px;font-size:14px}.stats{gap:8px}.grid{gap:3px}.nav{gap:4px}}
+@media(max-width:600px){.stats{gap:8px}.grid{gap:3px}.nav{gap:4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header><nav class="nav" aria-label="Hauptnavigation">
 <button class="logo" id="logo" aria-label="wasistetf – Startseite">wasist<b>etf</b>?</button>
-<div class="links"><a href="#was">Was ist ein ETF?</a><a href="#arten">Arten</a><a href="#finder">ETF-Finder</a><a href="#avd">Altersvorsorgedepot</a><a href="#broker">Broker</a></div>
+<button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="links" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+<div class="links" id="links"><a href="#was">Was ist ein ETF?</a><a href="#arten">Arten</a><a href="#finder">ETF-Finder</a><a href="#avd">Altersvorsorgedepot</a><a href="#broker">Broker</a></div>
 </nav><div id="prog"></div></header>
 
 <main>
@@ -169,7 +184,8 @@ footer{font-size:15px}footer a{color:#eeeee9}
 
 <section class="band" id="arten"><div class="in">
 <h2>Die wichtigsten ETFs</h2>
-<p class="lead">Es gibt Tausende ETFs, aber fast alle bilden einen Index ab. Das hier sind die sechs bekanntesten, sortiert nach Streuung: oben die breitesten. <b>Risiko-Score:</b> je mehr Punkte, desto geringer das Risiko und desto besser für den langfristigen Durchschnitts-Anleger.</p>
+<p class="lead">Es gibt Tausende ETFs, aber fast alle bilden einen Index ab. Hier sind die sechs bekanntesten, jeweils mit dem aktuell günstigsten ETF als Beispiel, sortiert nach Streuung: oben die breitesten. <b>Risiko-Score:</b> je mehr Punkte, desto geringer das Risiko und desto besser für den langfristigen Durchschnitts-Anleger.</p>
+<p class="sm mut">Beispiel-ETFs: niedrigste dauerhafte Kosten (TER) je Index laut justETF, Stand Dezember 2026. Keine Kaufempfehlung.</p>
 <div id="types" style="margin-top:20px"></div>
 <h3 style="margin-top:36px">Drei Begriffe, die dir begegnen</h3>
 <div class="cards">
@@ -279,13 +295,18 @@ $('#tip').textContent='Durchgeschüttelt. Der Inhalt bleibt gleich, nur die Reih
 
 /* ETF-Arten */
 const types=[
-['MSCI ACWI IMI (All Cap)',5,'Die breiteste Variante: wie der ACWI, aber zusätzlich mit kleinen Firmen (Small Caps). Rund 9.000 Unternehmen, mehr Streuung geht kaum.',['ca. 9.000 Firmen','inkl. kleine Firmen','maximal breit']],
-['MSCI All Country World (ACWI)',5,'Der MSCI World plus Schwellenländer: rund 2.500 Firmen aus 47 Ländern. Damit hast du die ganze Welt in einem einzigen ETF.',['ca. 2.500 Firmen','47 Länder','Ein-ETF-Lösung']],
-['MSCI World',4,'Der bekannteste Welt-Index: rund 1.300 große und mittlere Firmen aus 23 Industrieländern. Die USA machen etwa 70 % aus. Schwellenländer wie China oder Indien fehlen.',['ca. 1.300 Firmen','23 Länder','Klassiker']],
-['STOXX Europe 600',3,'Die 600 größten Firmen aus 17 europäischen Ländern, zum Beispiel Nestlé, ASML und SAP. Eine gute Ergänzung, wenn dir der US-Anteil im MSCI World zu hoch ist.',['600 Firmen','17 Länder','nur Europa']],
-['S&P 500',3,'Die 500 größten Firmen der USA, von Apple bis Coca-Cola. Sehr erfolgreich in den letzten Jahren, aber du setzt komplett auf ein Land und den US-Dollar.',['500 Firmen','nur USA']],
-['Nasdaq-100',2,'Die 100 größten Firmen der US-Technologiebörse Nasdaq, ohne Banken. Stark von Tech-Riesen wie Nvidia, Microsoft und Apple geprägt. Hohe Chancen, aber deutlich stärkere Schwankungen.',['100 Firmen','Tech-lastig','spekulativer']]];
-$('#types').innerHTML=types.map(([n,r,d,tags])=>`<details><summary>${n}<span class="risk" aria-label="Risiko-Score ${r} von 5, je mehr Punkte desto geringer das Risiko">${[1,2,3,4,5].map(i=>`<i class="${i<=r?'on':''}"></i>`).join('')}</span></summary><div><p>${d}</p>${tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">Risiko-Score ${r} von 5</span></div></details>`).join('');
+['MSCI ACWI IMI (All Cap)',['SPDR MSCI ACWI IMI UCITS ETF (Acc)','IE00B3YLTY66','A1JJTD','0,17'],5,'Die breiteste Variante: wie der ACWI, aber zusätzlich mit kleinen Firmen (Small Caps). Rund 9.000 Unternehmen, mehr Streuung geht kaum.',['ca. 9.000 Firmen','inkl. kleine Firmen','maximal breit']],
+['MSCI All Country World (ACWI)',['BNP Paribas Easy MSCI ACWI UCITS ETF (Acc)','LU3086265710','A41GDL','0,06'],5,'Der MSCI World plus Schwellenländer: rund 2.500 Firmen aus 47 Ländern. Damit hast du die ganze Welt in einem einzigen ETF.',['ca. 2.500 Firmen','47 Länder','Ein-ETF-Lösung']],
+['MSCI World',['Invesco MSCI World UCITS ETF (Acc)','IE00B60SX394','A0RGCS','0,05'],4,'Der bekannteste Welt-Index: rund 1.300 große und mittlere Firmen aus 23 Industrieländern. Die USA machen etwa 70 % aus. Schwellenländer wie China oder Indien fehlen.',['ca. 1.300 Firmen','23 Länder','Klassiker']],
+['STOXX Europe 600',['Xtrackers Stoxx Europe 600 II UCITS ETF 1C','IE00003M6Z62','DBX0ZC','0,05'],3,'Die 600 größten Firmen aus 17 europäischen Ländern, zum Beispiel Nestlé, ASML und SAP. Eine gute Ergänzung, wenn dir der US-Anteil im MSCI World zu hoch ist.',['600 Firmen','17 Länder','nur Europa']],
+['S&P 500',['SPDR S&P 500 UCITS ETF (Acc)','IE000XZSV718','A3EUC1','0,03'],3,'Die 500 größten Firmen der USA, von Apple bis Coca-Cola. Sehr erfolgreich in den letzten Jahren, aber du setzt komplett auf ein Land und den US-Dollar.',['500 Firmen','nur USA']],
+['Nasdaq-100',['UBS Nasdaq-100 UCITS ETF (Acc)','IE000SB4G4I4','A412XA','0,13'],2,'Die 100 größten Firmen der US-Technologiebörse Nasdaq, ohne Banken. Stark von Tech-Riesen wie Nvidia, Microsoft und Apple geprägt. Hohe Chancen, aber deutlich stärkere Schwankungen.',['100 Firmen','Tech-lastig','spekulativer']]];
+$('#types').innerHTML=types.map(([n,[en,isin,wkn,ter],r,d,tags])=>`<details><summary>${en}<span class="risk" aria-label="Risiko-Score ${r} von 5, je mehr Punkte desto geringer das Risiko">${[1,2,3,4,5].map(i=>`<i class="${i<=r?'on':''}"></i>`).join('')}</span><small>Index: ${n} · <span style="white-space:nowrap">Kosten ${ter} % pro Jahr</span></small></summary><div><div class="ex"><div class="ids"><button type="button" class="id" data-copy="${wkn}" aria-label="WKN ${wkn} kopieren"><small>WKN</small><b>${wkn}</b></button><button type="button" class="id" data-copy="${isin}" aria-label="ISIN ${isin} kopieren"><small>ISIN</small><b>${isin}</b></button></div><p class="sm mut" style="margin:10px 0 0">Gib WKN oder ISIN in der Suche deines Brokers ein, dann findest du sofort genau diesen ETF. Antippen kopiert die Nummer.</p></div><p>${d}</p>${tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">Risiko-Score ${r} von 5</span></div></details>`).join('');
+$('#types').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1400);toast(`${b.dataset.copy} kopiert. Jetzt einfach beim Broker einfügen.`)}catch(_){toast(`Nummer: ${b.dataset.copy}`)}});
+/* Menü */
+const mb=$('#mbtn'),ln=$('#links');const setM=o=>{mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen');ln.classList.toggle('open',o)};
+mb.addEventListener('click',()=>setM(mb.getAttribute('aria-expanded')!=='true'));ln.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
 
 /* Quiz */
 const Q=[
@@ -311,10 +332,10 @@ renderQ();
 
 /* Konfetti */
 const cv=$('#cf'),cx=cv.getContext('2d');
-function confetti(){if(reduce)return;cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.scale(devicePixelRatio,devicePixelRatio);const cols=['#ffe600','#111','#8c8c86','#d8d8d4'];
+function confetti(){if(reduce)return;cv.style.display='block';cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.scale(devicePixelRatio,devicePixelRatio);const cols=['#ffe600','#111','#8c8c86','#d8d8d4'];
 const P=Array.from({length:110},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,s:Math.random()*7+4,c:cols[Math.floor(Math.random()*4)],a:Math.random()*6,va:(Math.random()-.5)*.4}));
 const t0=performance.now();const f=t=>{cx.clearRect(0,0,innerWidth,innerHeight);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
-if(t-t0<2200)requestAnimationFrame(f);else{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height)}};requestAnimationFrame(f)}
+if(t-t0<2200)requestAnimationFrame(f);else{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cv.style.display='none'}};requestAnimationFrame(f)}
 
 /* Altersvorsorgedepot-Rechner */
 let kids=0,ret=5;
@@ -353,7 +374,7 @@ const calcB=()=>{const m=+$('#b_m').value,n=+$('#b_n').value,a=+$('#b_a').value;
 $('#b_m_v').textContent=eur(m);$('#b_n_v').textContent=n+'×';$('#b_a_v').textContent=eur(a);
 const list=B.map(b=>({...b,cost:n*b.fee(a)})).sort((x,y)=>x.cost-y.cost||pz(y.zins)-pz(x.zins));
 const prev=new Map($$('.br').map(el=>[el.dataset.n,el.getBoundingClientRect().top]));
-$('#blist').innerHTML=list.map((b,i)=>`<article class="br${i===0?' win':''}" data-n="${b.n}"><div class="rk">${i+1}</div><div><h3>${b.n}${i===0?'<span class="win-badge">Günstigster für dich</span>':''}</h3><span class="sm mut">${b.pro}</span></div><div class="c"><b>${eur(b.cost,2)}</b><span>Kosten pro Jahr · Sparplan 0 €</span></div><div class="c z"><b>${b.zins}</b><span>Zins aufs Guthaben · AV-Depot: ${b.av}</span></div><div class="go"><a class="btn${i===0?' y':''}" href="${b.aff}" rel="sponsored nofollow noopener" target="_blank" data-aff="${b.n}">Zum Depot*</a><span class="ad">Werbelink</span></div></article>`).join('');
+$('#blist').innerHTML=list.map((b,i)=>`<article class="br${i===0?' win':''}" data-n="${b.n}"><div class="rk">${i+1}</div><div><h3>${b.n}${i===0?'<span class="win-badge">Günstigster für dich</span>':''}</h3><span class="sm mut">${b.pro}</span></div><div class="c"><b>${eur(b.cost,2)}</b><span>Kosten pro Jahr · <span style="white-space:nowrap">Sparplan 0 €</span></span></div><div class="c z"><b>${b.zins}</b><span>Zins aufs Guthaben · AV-Depot: ${b.av}</span></div><div class="go"><a class="btn${i===0?' y':''}" href="${b.aff}" rel="sponsored nofollow noopener" target="_blank" data-aff="${b.n}">Zum Depot*</a><span class="ad">Werbelink</span></div></article>`).join('');
 if(!reduce)$$('.br').forEach(el=>{const p=prev.get(el.dataset.n);if(p==null)return;const d=p-el.getBoundingClientRect().top;if(!d)return;el.style.transition='none';el.style.transform=`translateY(${d}px)`;requestAnimationFrame(()=>{el.style.transition='';el.style.transform=''})})};
 ['#b_m','#b_n','#b_a'].forEach(s=>$(s).addEventListener('input',calcB));
 $('#blist').addEventListener('click',e=>{const a=e.target.closest('[data-aff]');if(!a)return;e.preventDefault();toast(`Platzhalter: Hier kommt dein Partner-Link zu ${a.dataset.aff} hin.`)});
