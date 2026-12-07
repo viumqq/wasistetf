@@ -198,8 +198,8 @@ footer{font-size:15px}footer a{color:#eeeee9}
 <div id="types" style="margin-top:20px"></div>
 <h3 style="margin-top:36px">Drei Begriffe, die dir begegnen</h3>
 <div class="cards">
-<div class="card"><h3>Ausschüttend oder thesaurierend?</h3><p>Ausschüttend zahlt Dividenden aufs Konto. Thesaurierend legt sie automatisch wieder an, das ist für den Vermögensaufbau meist bequemer.</p></div>
-<div class="card"><h3>TER</h3><p>Die laufenden Kosten pro Jahr. Bei Welt-ETFs sind 0,1 bis 0,25 % üblich. Alles über 0,5 % sollte einen guten Grund haben.</p></div>
+<div class="card"><h3>Ausschüttend (Dist) oder thesaurierend (Acc)?</h3><p>Ausschüttend (Dist, Dis oder D) zahlt Dividenden aufs Konto. Thesaurierend (Acc oder C) legt sie automatisch wieder an, das ist für den Vermögensaufbau meist bequemer.</p></div>
+<div class="card"><h3>TER</h3><p>Die laufenden Kosten pro Jahr. Bei Welt-ETFs sind 0,1 bis 0,25 % üblich. Aktiv gemanagte Fonds bei der Hausbank kosten dagegen oft 1,5 bis 2 % im Jahr, dazu kommen bis zu 5 % Ausgabeaufschlag auf jede Einzahlung. Bei 200 € im Monat über 30 Jahre und 7 % Rendite vor Kosten sind das am Ende rund <b>225.000 € mit dem ETF</b> gegenüber <b>rund 160.000 € mit dem Bankfonds</b>, also etwa 65.000 € Unterschied.</p></div>
 <div class="card"><h3>Physisch oder synthetisch?</h3><p>Physisch kauft die Aktien wirklich. Synthetisch bildet den Index per Tauschgeschäft nach. Beides ist reguliert und als Sondervermögen geschützt.</p></div>
 </div>
 </div></section>
@@ -339,7 +339,7 @@ else if(sc<=1){t='Welt-ETF plus Anleihen, 50 zu 50';why='Du magst es ruhig. Die 
 else if(sc===2){t='Welt-ETF plus Anleihen, 70 zu 30';why='Ein guter Mittelweg: genug Aktien für Wachstum, genug Anleihen, damit du in Krisen ruhig schläfst.';al=[['Welt-ETF 70 %',70,'#ffe600'],['Anleihen 30 %',30,'#e0e0da']]}
 else if(ans.e===0){t='Ein einziger All-World-ETF';why='Lange Anlagedauer, starke Nerven, wenig Lust auf Aufwand: Ein ETF auf den FTSE All-World oder MSCI ACWI deckt Industrie- und Schwellenländer in einem Produkt ab.';al=[['All-World 100 %',100,'#ffe600']]}
 else{t='MSCI World plus Schwellenländer, 70 zu 30';why='Lange Anlagedauer, starke Nerven und Lust zu feintunen: Die Kombi aus zwei ETFs lässt dich den Schwellenländer-Anteil selbst steuern.';al=[['MSCI World 70 %',70,'#ffe600'],['Emerging Markets 30 %',30,'#8c8c86']]}
-const tips=[ans.d?'Achte auf die Variante <b>ausschüttend</b>.':'Achte auf die Variante <b>thesaurierend</b> (auch „Acc“).',ans.s?'Wähle die <b>ESG- oder SRI-Variante</b> des Index.':'Die Standard-Variante des Index reicht.','Laufende Kosten (TER) möglichst unter 0,25 %.','Fondsvolumen über 500 Mio. €, damit der ETF bleibt.'];
+const tips=[ans.d?'Achte auf die Variante <b>ausschüttend</b> (Dist).':'Achte auf die Variante <b>thesaurierend</b> (Acc).',ans.s?'Wähle die <b>ESG- oder SRI-Variante</b> des Index.':'Die Standard-Variante des Index reicht.','Laufende Kosten (TER) möglichst unter 0,25 %.','Fondsvolumen über 500 Mio. €, damit der ETF bleibt.'];
 quiz.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="res"><div class="sm mut">Dein Ergebnis</div><h3>${t}</h3><div class="alloc">${al.map(a=>`<div style="width:${a[1]}%;background:${a[2]}">${a[0]}</div>`).join('')}</div><p>${why}</p><ul>${tips.map(x=>`<li>${x}</li>`).join('')}</ul><p class="sm mut">Allgemeine Orientierung, keine Anlageberatung.</p><div class="row"><a class="btn y" href="#broker">Günstigsten Broker finden</a><button class="btn o" id="qagain">Nochmal</button></div></div>`;confetti()};
 renderQ();
 
