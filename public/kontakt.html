@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontakt – wasistetf</title>
+<link rel="canonical" href="https://wasistetf.de/kontakt">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23ffe600%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2218%22 font-weight=%22800%22 text-anchor=%22middle%22 font-family=%22Arial%22%3Ee%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#eeeee9);--mut:light-dark(#5b5b57,#a9a9a2);--line:light-dark(#c4c4bf,#3a3a37);--card:light-dark(#fff,#20201f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}.logo b{background:#ffe600;color:#111;padding:0 4px}
+main{max-width:620px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+p{margin:0 0 12px}a{color:inherit}
+.mut{color:var(--mut);font-size:15px}
+label{display:block;font-weight:700;font-size:15px;margin:18px 0 6px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid #ffe600;outline-offset:1px;border-color:var(--ink)}
+textarea{min-height:170px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{margin-top:22px;min-height:52px;padding:12px 28px;border:0;border-radius:999px;background:#ffe600;color:#111;font:inherit;font-weight:800;cursor:pointer;width:100%}
+button:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:18px;padding:14px 16px;border-radius:12px;display:none}
+.msg.ok{display:block;background:#ffe600;color:#111;font-weight:700}
+.msg.err{display:block;background:light-dark(#fde8e6,#3a1d1b);color:light-dark(#8a1309,#ffb4ab)}
+.back{display:inline-block;margin-top:28px}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/">wasist<b>etf</b>?</a></header>
+<main>
+<h1>Kontakt</h1>
+<p>Fragen, Feedback oder einen Fehler entdeckt? Schreib uns. Wir antworten in der Regel innerhalb von zwei Werktagen.</p>
+<p class="mut">Du erreichst uns auch per E-Mail an <a href="mailto:support@wasistetf.de">support@wasistetf.de</a>. Bitte beachte: Wir geben keine individuelle Anlageberatung.</p>
+<form id="f" novalidate>
+<label for="name">Dein Name</label>
+<input id="name" name="name" autocomplete="name" maxlength="100" required>
+<label for="email">Deine E-Mail-Adresse</label>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="message">Deine Nachricht</label>
+<textarea id="message" name="message" maxlength="5000" required></textarea>
+<div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="mut" style="margin-top:14px">Wir verwenden deine Angaben nur, um deine Anfrage zu beantworten. Mehr dazu in der <a href="/datenschutz#kontakt">Datenschutzerklärung</a>.</p>
+<button type="submit" id="send">Nachricht senden</button>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+</form>
+<a class="back" href="/">Zurück zur Startseite</a>
+</main>
+<script>
+{
+const f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('send'),t0=Date.now();
+const show=(cls,text)=>{msg.className='msg '+cls;msg.textContent=text};
+f.addEventListener('submit',async e=>{e.preventDefault();
+ const d={name:f.name.value.trim(),email:f.email.value.trim(),message:f.message.value.trim(),website:f.website.value,t:Date.now()-t0};
+ if(!d.name||!/^\S+@\S+\.\S{2,}$/.test(d.email)||d.message.length<10){show('err','Bitte gib deinen Namen, eine gültige E-Mail-Adresse und eine Nachricht mit mindestens 10 Zeichen ein.');return}
+ btn.disabled=true;btn.textContent='Wird gesendet …';
+ try{const r=await fetch('/api/kontakt',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok){f.reset();show('ok','Danke! Deine Nachricht ist angekommen. Wir melden uns bald.');btn.textContent='Gesendet'}
+  else{show('err',j.error||'Das hat leider nicht geklappt. Schreib uns bitte direkt an support@wasistetf.de.');btn.disabled=false;btn.textContent='Nachricht senden'}}
+ catch(_){show('err','Keine Verbindung. Bitte versuche es später noch einmal oder schreib an support@wasistetf.de.');btn.disabled=false;btn.textContent='Nachricht senden'}});
+}
+</script>
+</body>
+</html>

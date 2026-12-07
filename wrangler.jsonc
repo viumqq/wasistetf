@@ -1,9 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wasistetf",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Kontaktformular: Versand über Cloudflare Email Service
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "MAIL_TO": "support@wasistetf.de",
+    "MAIL_FROM": "kontakt@wasistetf.de"
   }
 }
