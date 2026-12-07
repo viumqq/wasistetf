@@ -206,7 +206,7 @@ footer{font-size:15px}footer a{color:#eeeee9}
 
 <section class="band con2" id="finder"><div class="in">
 <h2 style="text-align:center">Welcher ETF passt zu dir?</h2>
-<p class="lead" style="text-align:center;margin-inline:auto">Fünf kurze Fragen, ehrliche Antwort. Dauert eine Minute.</p>
+<p class="lead" style="text-align:center;margin-inline:auto">Fünf kurze Fragen, eine klare Antwort mit genau den ETFs von dieser Seite. Dauert eine Minute.</p>
 <div class="quiz" id="quiz" aria-live="polite"></div>
 </div></section>
 
@@ -314,7 +314,7 @@ const types=[
 ['S&P 500',['SPDR S&P 500 UCITS ETF (Acc)','IE000XZSV718','A3EUC1','0,03'],3,'Die 500 größten Firmen der USA, von Apple bis Coca-Cola. Sehr erfolgreich in den letzten Jahren, aber du setzt komplett auf ein Land und den US-Dollar.',['500 Firmen','nur USA']],
 ['MSCI Emerging Markets IMI',['iShares Core MSCI Emerging Markets IMI UCITS ETF (Acc)','IE00BKM4GZ66','A111X9','0,18'],2,'Rund 2.900 große, mittlere und kleine Firmen aus 24 Schwellenländern wie China, Indien, Taiwan und Brasilien. Viel Wachstumspotenzial, aber deutlich stärkere Schwankungen. Klassisch als Beimischung: etwa 70 % MSCI World plus 30 % Emerging Markets ergibt fast einen Welt-ETF.',['ca. 2.900 Firmen','24 Länder','Beimischung']],
 ['Nasdaq-100',['iShares Nasdaq 100 UCITS ETF (Acc)','IE00B53SZB19','A0YEDL','0,30'],2,'Die 100 größten Firmen der US-Technologiebörse Nasdaq, ohne Banken. Stark von Tech-Riesen wie Nvidia, Microsoft und Apple geprägt. Hohe Chancen, aber deutlich stärkere Schwankungen.',['100 Firmen','Tech-lastig','spekulativer']]];
-$('#types').innerHTML=types.map(([n,[en,isin,wkn,ter],r,d,tags])=>`<details><summary>${en}<span class="risk" aria-label="Risiko-Score ${r} von 5, je mehr Punkte desto geringer das Risiko">${[1,2,3,4,5].map(i=>`<i class="${i<=r?'on':''}"></i>`).join('')}</span><small>Index: ${n} · <span style="white-space:nowrap">Kosten ${ter} % pro Jahr</span></small></summary><div><div class="ex"><div class="ids"><button type="button" class="id" data-copy="${wkn}" aria-label="WKN ${wkn} kopieren"><small>WKN</small><b>${wkn}</b></button><button type="button" class="id" data-copy="${isin}" aria-label="ISIN ${isin} kopieren"><small>ISIN</small><b>${isin}</b></button></div><p class="sm mut" style="margin:10px 0 0">Gib WKN oder ISIN in der Suche deines Brokers ein, dann findest du sofort genau diesen ETF. Antippen kopiert die Nummer.</p></div><p>${d}</p>${tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">Risiko-Score ${r} von 5</span></div></details>`).join('');
+$('#types').innerHTML=types.map(([n,[en,isin,wkn,ter],r,d,tags])=>`<details data-w="${wkn}"><summary>${en}<span class="risk" aria-label="Risiko-Score ${r} von 5, je mehr Punkte desto geringer das Risiko">${[1,2,3,4,5].map(i=>`<i class="${i<=r?'on':''}"></i>`).join('')}</span><small>Index: ${n} · <span style="white-space:nowrap">Kosten ${ter} % pro Jahr</span></small></summary><div><div class="ex"><div class="ids"><button type="button" class="id" data-copy="${wkn}" aria-label="WKN ${wkn} kopieren"><small>WKN</small><b>${wkn}</b></button><button type="button" class="id" data-copy="${isin}" aria-label="ISIN ${isin} kopieren"><small>ISIN</small><b>${isin}</b></button></div><p class="sm mut" style="margin:10px 0 0">Gib WKN oder ISIN in der Suche deines Brokers ein, dann findest du sofort genau diesen ETF. Antippen kopiert die Nummer.</p></div><p>${d}</p>${tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">Risiko-Score ${r} von 5</span></div></details>`).join('');
 $('#types').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1400);toast(`${b.dataset.copy} kopiert. Jetzt einfach beim Broker einfügen.`)}catch(_){toast(`Nummer: ${b.dataset.copy}`)}});
 /* Menü */
 const mb=$('#mbtn'),ln=$('#links');const setM=o=>{mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen');ln.classList.toggle('open',o)};
@@ -323,24 +323,39 @@ addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
 
 /* Quiz */
 const Q=[
-['Wann brauchst du das Geld voraussichtlich?',[['In weniger als 3 Jahren',0],['In 3 bis 10 Jahren',1],['Erst in über 10 Jahren',2]],'h'],
+['Wie lange kannst du das Geld liegen lassen?',[['Weniger als 5 Jahre',0],['5 bis 15 Jahre',1],['Mehr als 15 Jahre',2]],'h'],
 ['Dein Depot fällt in einem Monat um 30 %. Was machst du?',[['Verkaufen, bevor es schlimmer wird',0],['Nichts. Aussitzen.',1],['Nachkaufen, ist ja jetzt günstiger',2]],'r'],
-['Wie viel Aufwand möchtest du?',[['So wenig wie möglich: ein ETF, fertig',0],['Ich mag es, ein bisschen zu feintunen',1]],'e'],
-['Was soll mit den Dividenden passieren?',[['Automatisch wieder anlegen',0],['Regelmäßig auf mein Konto',1]],'d'],
-['Ist dir Nachhaltigkeit bei der Geldanlage wichtig?',[['Ja, ziemlich',1],['Ist mir nicht so wichtig',0]],'s']];
+['Worauf willst du setzen?',[['Auf die ganze Welt',0],['Nur auf Industrieländer',1],['Vor allem auf die USA',2],['Auf Tech und Wachstum',3],['Auf Europa',4],['Auf Schwellenländer',5]],'f'],
+['Wie viele ETFs möchtest du besparen?',[['Nur einen, so einfach wie möglich',0],['Zwei sind für mich okay',1]],'n'],
+['Sollen auch kleine Firmen (Small Caps) dabei sein?',[['Ja, maximale Streuung',1],['Nicht nötig, große Firmen reichen',0]],'c']];
 let qi=0,ans={};const quiz=$('#quiz');
-const renderQ=()=>{const [q,opts]=Q[qi];quiz.innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="sm mut">Frage ${qi+1} von ${Q.length}</div><h3 style="font-size:clamp(22px,3vw,28px);margin-top:6px">${q}</h3><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div>${qi?'<button class="btn o" id="qback" style="margin-top:18px;min-height:44px;padding:8px 18px">Zurück</button>':''}`;
-requestAnimationFrame(()=>{const b=quiz.querySelector('.bar i');if(b)b.style.width=((qi+.0001)/Q.length*100)+'%'})};
-quiz.addEventListener('click',e=>{const o=e.target.closest('.opt');if(o){ans[Q[qi][2]]=Q[qi][1][+o.dataset.i][1];qi++;qi<Q.length?renderQ():result();return}
+const renderQ=()=>{const [q,opts]=Q[qi];quiz.innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="sm mut">Frage ${qi+1} von ${Q.length}</div><h3 style="font-size:clamp(22px,3vw,28px);margin-top:6px">${q}</h3><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div>${qi?'<button class="btn o" id="qback" style="margin-top:18px;min-height:44px;padding:8px 18px">Zurück</button>':''}`};
+const etf={};types.forEach(([n,[en,isin,wkn,ter],r])=>{etf[wkn]={n,en,isin,wkn,ter,r}});
+const K={allcap:'A42B1M',aw:'A2PKXG',world:'A0RGCS',eu:'DBX0ZC',sp:'A3EUC1',em:'A111X9',ndx:'A0YEDL'};
+const short={A42B1M:'All Cap',A2PKXG:'All-World',A0RGCS:'MSCI World',DBX0ZC:'STOXX 600',A3EUC1:'S&P 500',A111X9:'Emerging Markets',A0YEDL:'Nasdaq-100'};
+const cols=['#ffe600','#8c8c86','#e0e0da'];
+quiz.addEventListener('click',async e=>{const o=e.target.closest('.opt');if(o){ans[Q[qi][2]]=Q[qi][1][+o.dataset.i][1];qi++;qi<Q.length?renderQ():result();return}
+const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.classList.add('ok');setTimeout(()=>c.classList.toggle('ok',false),1400);toast(`${c.dataset.copy} kopiert. Jetzt einfach beim Broker einfügen.`)}catch(_){toast(`Nummer: ${c.dataset.copy}`)}return}
+const d=e.target.closest('[data-open]');if(d){e.preventDefault();const el=document.querySelector(`#types details[data-w="${d.dataset.open}"]`);if(el){el.open=true;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}return}
 if(e.target.id==='qback'){qi--;renderQ()}if(e.target.id==='qagain'){qi=0;ans={};renderQ();quiz.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}});
-const result=()=>{const sc=ans.h+ans.r;let t,why,al;
-if(ans.h===0){t='Tagesgeld oder Geldmarkt-ETF';why='Für Geld, das du in weniger als drei Jahren brauchst, sind Aktien-ETFs zu riskant. Ein Absturz kurz vor dem Ziel lässt sich nicht aussitzen.';al=[['Geldmarkt / Tagesgeld',100,'#e0e0da']]}
-else if(sc<=1){t='Welt-ETF plus Anleihen, 50 zu 50';why='Du magst es ruhig. Die Hälfte in Anleihen dämpft Schwankungen spürbar, die andere Hälfte wächst mit der Weltwirtschaft.';al=[['Welt-ETF 50 %',50,'#ffe600'],['Anleihen 50 %',50,'#e0e0da']]}
-else if(sc===2){t='Welt-ETF plus Anleihen, 70 zu 30';why='Ein guter Mittelweg: genug Aktien für Wachstum, genug Anleihen, damit du in Krisen ruhig schläfst.';al=[['Welt-ETF 70 %',70,'#ffe600'],['Anleihen 30 %',30,'#e0e0da']]}
-else if(ans.e===0){t='Ein einziger All-World-ETF';why='Lange Anlagedauer, starke Nerven, wenig Lust auf Aufwand: Ein ETF auf den FTSE All-World oder MSCI ACWI deckt Industrie- und Schwellenländer in einem Produkt ab.';al=[['All-World 100 %',100,'#ffe600']]}
-else{t='MSCI World plus Schwellenländer, 70 zu 30';why='Lange Anlagedauer, starke Nerven und Lust zu feintunen: Die Kombi aus zwei ETFs lässt dich den Schwellenländer-Anteil selbst steuern.';al=[['MSCI World 70 %',70,'#ffe600'],['Emerging Markets 30 %',30,'#8c8c86']]}
-const tips=[ans.d?'Achte auf die Variante <b>ausschüttend</b> (Dist).':'Achte auf die Variante <b>thesaurierend</b> (Acc).',ans.s?'Wähle die <b>ESG- oder SRI-Variante</b> des Index.':'Die Standard-Variante des Index reicht.','Laufende Kosten (TER) möglichst unter 0,25 %.','Fondsvolumen über 500 Mio. €, damit der ETF bleibt.'];
-quiz.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="res"><div class="sm mut">Dein Ergebnis</div><h3>${t}</h3><div class="alloc">${al.map(a=>`<div style="width:${a[1]}%;background:${a[2]}">${a[0]}</div>`).join('')}</div><p>${why}</p><ul>${tips.map(x=>`<li>${x}</li>`).join('')}</ul><p class="sm mut">Allgemeine Orientierung, keine Anlageberatung.</p><div class="row"><a class="btn y" href="#broker">Günstigsten Broker finden</a><button class="btn o" id="qagain">Nochmal</button></div></div>`;confetti()};
+const result=()=>{const {h,r,f,n,c}=ans,base=c?K.allcap:K.aw,careful=r===0||h===0;let t,why,al;
+const one=(k,tt,w)=>{t=tt;why=w;al=[[k,100]]},two=(a,b,tt,w)=>{t=tt;why=w;al=[[a,70],[b,30]]};
+if(f===0){if(n===1&&!c)two(K.world,K.em,'MSCI World plus Schwellenländer, 70 zu 30','Du willst die ganze Welt und hast Lust auf zwei ETFs. Mit dieser Kombi steuerst du den Schwellenländer-Anteil selbst und kommst sehr nah an einen Welt-ETF heran.');
+ else if(c)one(base,'Ein einziger All-Cap-ETF','Maximale Streuung mit einem einzigen ETF: rund 7.000 große und kleine Firmen aus Industrie- und Schwellenländern. Einfacher und breiter geht es nicht.');
+ else one(base,'Ein einziger All-World-ETF','Die ganze Welt in einem ETF: rund 3.500 Firmen aus Industrie- und Schwellenländern. Einmal einrichten, fertig.')}
+else if(f===1)one(K.world,'Ein MSCI-World-ETF','Rund 1.300 Firmen aus 23 Industrieländern in einem ETF. Der Klassiker für alle, die Schwellenländer bewusst weglassen wollen.');
+else if(f===2){if(n===0&&!careful)one(K.sp,'Ein S&P-500-ETF','Du setzt bewusst auf die 500 größten US-Firmen. Das war in den letzten Jahrzehnten sehr erfolgreich, ist aber nur ein Land und eine Währung.');
+ else two(base,K.sp,`${short[base]} plus S&P 500, 70 zu 30`,'Breite Welt-Basis mit Extra-Portion USA. So profitierst du von US-Firmen, ohne alles auf ein Land zu setzen.')}
+else if(f===3){if(n===0&&r===2&&h===2)one(K.ndx,'Ein Nasdaq-100-ETF','Starke Nerven, langer Atem, voller Tech-Fokus: Die 100 größten Nasdaq-Firmen bieten hohe Chancen, schwanken aber sehr stark. Rechne mit zeitweise heftigen Verlusten.');
+ else two(base,K.ndx,`${short[base]} plus Nasdaq-100, 70 zu 30`,'Breite Welt-Basis als Fundament, dazu ein Tech-Booster. So setzt du auf Wachstum, ohne alles auf eine Branche zu setzen.')}
+else if(f===4){if(n===1)two(K.world,K.eu,'MSCI World plus STOXX Europe 600, 70 zu 30','Welt-Basis mit Extra-Portion Europa. Damit senkst du den hohen US-Anteil des MSCI World.');
+ else one(K.eu,'Ein STOXX-Europe-600-ETF','Die 600 größten Firmen aus 17 europäischen Ländern. Gut, wenn du bewusst auf Europa setzen willst. Für die Altersvorsorge allein aber weniger breit als ein Welt-ETF.')}
+else{if(n===0&&!careful)one(K.em,'Ein Emerging-Markets-ETF','Du glaubst an die Schwellenländer. Rund 2.900 Firmen aus 24 Ländern, viel Wachstumspotenzial, aber starke Schwankungen. Die meisten nutzen ihn nur als Beimischung.');
+ else two(K.world,K.em,'MSCI World plus Schwellenländer, 70 zu 30','Schwellenländer als Beimischung zur stabilen Welt-Basis. So nutzt du das Wachstum, ohne alles auf eine Region zu setzen.')}
+const warn=h===0?'<p class="sm" style="background:var(--con);padding:12px 14px;border-radius:12px">Achtung: Für Geld, das du in weniger als 5 Jahren brauchst, sind Aktien-ETFs riskant. Ein Absturz kurz vor dem Ziel lässt sich nicht aussitzen. Parke dieses Geld lieber auf dem Tagesgeld.</p>':'';
+quiz.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="res"><div class="sm mut">Dein Ergebnis</div><h3>${t}</h3><div class="alloc">${al.map(([k,p],i)=>`<div style="width:${p}%;background:${cols[i]}">${p} %</div>`).join('')}</div><div class="legend" style="margin:0 0 12px">${al.map(([k,p],i)=>`<span><i style="background:${cols[i]};box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></i>${short[k]} ${p} %</span>`).join('')}</div><p>${why}</p>${warn}
+${al.map(([k,p])=>{const x=etf[k];return `<div class="ex"><div class="nm">${p} % · ${x.en}</div><div class="ids"><button type="button" class="id" data-copy="${x.wkn}" aria-label="WKN ${x.wkn} kopieren"><small>WKN</small><b>${x.wkn}</b></button><button type="button" class="id" data-copy="${x.isin}" aria-label="ISIN ${x.isin} kopieren"><small>ISIN</small><b>${x.isin}</b></button></div><p class="sm mut" style="margin:10px 0 0">Kosten ${x.ter} % pro Jahr · <a href="#arten" data-open="${x.wkn}">Mehr zu diesem ETF</a></p></div>`}).join('')}
+<p class="sm mut">Gib WKN oder ISIN in der Suche deines Brokers ein, dann findest du sofort genau diesen ETF. Allgemeine Orientierung, keine Anlageberatung.</p><div class="row"><a class="btn y" href="#broker">Günstigsten Broker finden</a><button class="btn o" id="qagain">Nochmal</button></div></div>`;confetti()};
 renderQ();
 
 /* Konfetti */
