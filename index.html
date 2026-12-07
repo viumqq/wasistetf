@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wasistetf – ETFs einfach erklärt</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23ffe600%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2218%22 font-weight=%22800%22 text-anchor=%22middle%22 font-family=%22Arial%22%3Ee%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffe600">
+<link rel="canonical" href="https://wasistetf.de/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wasistetf.de/">
+<meta property="og:title" content="wasistetf – ETFs einfach erklärt">
+<meta property="og:description" content="Was ist ein ETF? Einfach erklärt, ETF-Finder, Altersvorsorgedepot-Rechner und Broker-Vergleich.">
+<meta property="og:locale" content="de_DE">
+<meta name="description" content="Was ist ein ETF? Einfach erklärt, ETF-Finder, Altersvorsorgedepot-Rechner und Broker-Vergleich.">
+<style>
+/* VOICE: klar, freundlich, ohne Finanz-Fachchinesisch – wie ein guter Freund, der sich auskennt
+   IDEA: der Korb – ein ETF ist ein Korb aus vielen kleinen Firmen-Kacheln
+   PICTURE: ein Kachel-Raster der Welt-Börse, Regionen nach Gewicht, antippbar
+   COLOUR and TYPE: Weiß, Schwarz, Beton-Flächen, Signalgelb als einziger Akzent; Systemschrift (0 KB, DSGVO-freundlich)
+   LAYOUT: Bänder über volle Breite, Rechner mit großem Live-Ergebnis, mobile-first gestapelt */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#eeeee9);--mut:light-dark(#5b5b57,#a9a9a2);--con:light-dark(#d8d8d4,#2b2b29);--con2:light-dark(#ececE9,#232322);--line:light-dark(#c4c4bf,#3a3a37);--y:#ffe600;--card:light-dark(#fff,#20201f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0 0 .4em;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(36px,7vw,60px)}h2{font-size:clamp(30px,5vw,46px)}h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:66ch}a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.con{background:var(--con)}.con2{background:var(--con2)}.blk{background:#111;color:#eeeee9}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--mut)}
+.mut{color:var(--mut)}.sm{font-size:14px}
+mark{background:var(--y);color:#111;padding:0 .15em}
+/* Nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:8px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em;background:none;border:0;color:var(--ink);cursor:pointer;padding:8px 0;min-height:44px;font-family:inherit}
+.logo b{background:var(--y);color:#111;padding:0 4px;margin-left:1px}
+.links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;padding:10px 12px;font-size:15px;font-weight:500;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.links a:hover,.links a:focus-visible{background:var(--con)}
+#prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--y);width:0}
+/* Buttons & Controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700 ;font-size:16px;line-height:1;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.y{background:var(--y);border-color:var(--y);color:#111}.btn.o{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label.f{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.field{margin-bottom:20px}
+input[type=range]{width:100%;accent-color:#111;height:32px}
+:root:not([data-theme=light]) input[type=range]{accent-color:light-dark(#111,var(--y))}
+select,input[type=number]{width:100%;font-size:16px;font-family:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px}
+.val{float:right;font-weight:800;font-variant-numeric:tabular-nums}
+.seg{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;color:var(--ink);font-weight:600 ;font-size:15px;font-family:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.basket{background:var(--con);border-radius:24px;padding:clamp(14px,2.4vw,24px);position:relative}
+.grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.t{aspect-ratio:1;border:0;border-radius:4px;padding:0;cursor:pointer;transition:transform .25s,filter .2s}
+.t:hover{transform:scale(1.25);filter:brightness(1.1)}.t.pop{animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.6) rotate(12deg)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tip{min-height:24px;margin-top:10px;font-weight:700;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.stat b{display:block;font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--mut)}
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--y);color:#111;font-weight:800;margin-bottom:14px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;position:relative;font-weight:700;font-size:19px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:28px;font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details>div{padding:0 0 20px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--con);margin:0 6px 6px 0}
+.risk{display:inline-flex;gap:3px;vertical-align:middle;margin-left:8px}.risk i{width:10px;height:10px;border-radius:2px;background:var(--line)}.risk i.on{background:var(--ink)}
+/* Quiz */
+.quiz{max-width:720px;margin:28px auto 0;background:var(--card);border-radius:24px;padding:clamp(20px,4vw,36px);border:1px solid var(--line);position:relative;overflow:hidden}
+.bar{height:6px;background:var(--con);border-radius:3px;overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;background:var(--y);width:0;transition:width .35s}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{text-align:left;padding:16px 18px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font-weight:500 ;font-size:17px;font-family:inherit;cursor:pointer;min-height:56px;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--ink);transform:translateX(4px)}
+.res h3{font-size:clamp(26px,4vw,34px)}
+.alloc{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:16px 0 8px;font-weight:700;font-size:14px}
+.alloc div{display:flex;align-items:center;justify-content:center;color:#111;white-space:nowrap;overflow:hidden}
+canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* Rechner */
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.out{background:#111;color:#eeeee9;border-radius:24px;padding:clamp(22px,3.5vw,36px);position:sticky;top:84px}
+.out .big{font-size:clamp(40px,7vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.out .y{color:var(--y)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.kv b{display:block;font-size:clamp(22px,3vw,28px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv span{font-size:14px;color:#a9a9a2}
+.stackbar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#333;margin:8px 0}
+.stackbar i{display:block;height:100%;transition:width .3s}
+.out .legend{color:#cfcfc8}
+.stepper{display:flex;align-items:center;gap:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;width:max-content}
+.stepper button{width:48px;height:48px;border:0;background:var(--con);color:var(--ink);font-size:22px;cursor:pointer}
+.stepper output{width:56px;text-align:center;font-weight:800;font-size:18px}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+.out .note{color:#a9a9a2}
+/* Broker */
+.bfilter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px 28px;margin-top:24px}
+.blist{display:grid;gap:12px;margin-top:24px}
+.br{display:grid;grid-template-columns:44px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;transition:transform .3s}
+.br.win{border:3px solid var(--y);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.rk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--con)}
+.br.win .rk{background:var(--y);color:#111}
+.br h3{margin:0 0 2px;font-size:19px}
+.br .c b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.br .c span{display:block;font-size:13px;color:var(--mut)}
+.ad{font-size:12px;color:var(--mut);display:block;text-align:center;margin-top:4px}
+.win-badge{display:inline-block;background:var(--y);color:#111;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+footer{font-size:15px}footer a{color:#eeeee9}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:#111;color:#fff;padding:14px 20px;border-radius:14px;z-index:60;max-width:min(92vw,520px);font-size:15px;transition:transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:860px){.hero,.calc{grid-template-columns:minmax(0,1fr)}.out{position:static}
+ .br{grid-template-columns:44px minmax(0,1fr) auto;row-gap:10px}.br .c{grid-column:2/4}.br .c.z{grid-column:2/3}.br .go{grid-column:1/-1}.br .go .btn{width:100%}}
+@media(max-width:600px){.links a{padding:10px 9px;font-size:14px}.stats{gap:8px}.grid{gap:3px}.nav{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Hauptnavigation">
+<button class="logo" id="logo" aria-label="wasistetf – Startseite">wasist<b>etf</b>?</button>
+<div class="links"><a href="#was">Was ist ein ETF?</a><a href="#arten">Arten</a><a href="#finder">ETF-Finder</a><a href="#avd">Altersvorsorgedepot</a><a href="#broker">Broker</a></div>
+</nav><div id="prog"></div></header>
+
+<main>
+<section class="band" id="top"><div class="in hero">
+<div>
+<h1>Ein ETF ist ein <mark>Korb</mark> voller Aktien.</h1>
+<p class="lead">Statt eine einzelne Firma zu kaufen, kaufst du mit einem ETF auf einen Schlag Anteile an Tausenden Unternehmen. Günstig, breit gestreut, ohne Börsenwissen.</p>
+<div class="stats">
+<div class="stat"><b data-count="3000">0</b><span>Firmen in einem Welt-ETF, ungefähr</span></div>
+<div class="stat"><b data-count="0.2" data-dec="2" data-suf=" %">0</b><span>jährliche Kosten, typisch</span></div>
+<div class="stat"><b data-count="1" data-suf=" €">0</b><span>Mindest-Sparrate bei vielen Brokern</span></div>
+</div>
+<div class="row"><a class="btn y" href="#finder">Meinen ETF finden</a><a class="btn o" href="#was">Erst mal verstehen</a></div>
+</div>
+<figure class="basket" style="margin:0">
+<div class="grid" id="grid" role="group" aria-label="Ein Welt-ETF als Kachel-Raster: jede Kachel ist ein Stück der Weltwirtschaft"></div>
+<div class="tip" id="tip" aria-live="polite">Tipp eine Kachel an.</div>
+<div class="legend" id="legend"></div>
+<div class="row" style="margin-top:14px"><button class="btn o" id="shuffle" style="min-height:44px;padding:10px 18px">Korb schütteln</button><span class="sm mut">Gewichte ungefähr wie ein Welt-ETF, Stand 2026</span></div>
+</figure>
+</div></section>
+
+<section class="band con" id="was"><div class="in">
+<h2>Was ist ein ETF? In 60 Sekunden.</h2>
+<p class="lead">ETF steht für <b>Exchange Traded Fund</b>, auf Deutsch: börsengehandelter Fonds. Klingt kompliziert, ist es aber nicht.</p>
+<div class="cards">
+<div class="card"><span class="n">1</span><h3>Er kopiert einen Index</h3><p>Ein Index ist eine Liste, zum Beispiel „die 1.500 größten Firmen der Industrieländer“ (MSCI World). Der ETF kauft einfach alles auf der Liste. Kein Fondsmanager, der rät.</p></div>
+<div class="card"><span class="n">2</span><h3>Er streut dein Risiko</h3><p>Geht eine Firma pleite, merkst du das kaum. Du hängst nicht an einem Unternehmen, sondern an der ganzen Weltwirtschaft.</p></div>
+<div class="card"><span class="n">3</span><h3>Er ist billig</h3><p>Weil niemand aktiv auswählt, kostet ein ETF oft nur 0,1 bis 0,3 % im Jahr. Klassische Fonds verlangen oft 1,5 % und mehr.</p></div>
+<div class="card"><span class="n">4</span><h3>Du kommst jederzeit ran</h3><p>ETFs werden an der Börse gehandelt. Du kannst jeden Tag kaufen und verkaufen, auch per Sparplan ab 1 € im Monat.</p></div>
+<div class="card"><span class="n">5</span><h3>Er räumt sich selbst auf</h3><p>Geht eine Firma pleite oder schrumpft sie, fliegt sie aus dem Index und wird durch eine andere ersetzt. Der ETF zieht automatisch nach. Du musst dafür nichts tun.</p></div>
+</div>
+<div class="card" style="margin-top:24px;border:3px solid var(--y)"><h3>Das Wichtigste: ETFs schwanken, aber Zeit glättet.</h3><p>Kurzfristig sind auch Verluste von 30 % und mehr möglich. Der Blick zurück macht Mut: <b>Wer den Welt-Index MSCI World 15 Jahre lang gehalten hat, lag bisher nie im Minus</b>, egal in welchem Jahr seit den 1970ern er eingestiegen ist. Selbst der schlechteste 15-Jahres-Zeitraum brachte noch rund 2,4 % pro Jahr.</p><p class="sm mut" style="margin:0">Quelle: Auswertungen von Finanztip und Stiftung Warentest zum MSCI World, vor Inflation. Die Vergangenheit ist keine Garantie für die Zukunft. Darum eignen sich ETFs für Geld, das du viele Jahre nicht brauchst.</p></div>
+</div></section>
+
+<section class="band" id="arten"><div class="in">
+<h2>Die wichtigsten ETFs</h2>
+<p class="lead">Es gibt Tausende ETFs, aber fast alle bilden einen Index ab. Das hier sind die sechs bekanntesten, sortiert nach Streuung: oben die breitesten. <b>Risiko-Score:</b> je mehr Punkte, desto geringer das Risiko und desto besser für den langfristigen Durchschnitts-Anleger.</p>
+<div id="types" style="margin-top:20px"></div>
+<h3 style="margin-top:36px">Drei Begriffe, die dir begegnen</h3>
+<div class="cards">
+<div class="card"><h3>Ausschüttend oder thesaurierend?</h3><p>Ausschüttend zahlt Dividenden aufs Konto. Thesaurierend legt sie automatisch wieder an, das ist für den Vermögensaufbau meist bequemer.</p></div>
+<div class="card"><h3>TER</h3><p>Die laufenden Kosten pro Jahr. Bei Welt-ETFs sind 0,1 bis 0,25 % üblich. Alles über 0,5 % sollte einen guten Grund haben.</p></div>
+<div class="card"><h3>Physisch oder synthetisch?</h3><p>Physisch kauft die Aktien wirklich. Synthetisch bildet den Index per Tauschgeschäft nach. Beides ist reguliert und als Sondervermögen geschützt.</p></div>
+</div>
+</div></section>
+
+<section class="band con2" id="finder"><div class="in">
+<h2 style="text-align:center">Welcher ETF passt zu dir?</h2>
+<p class="lead" style="text-align:center;margin-inline:auto">Fünf kurze Fragen, ehrliche Antwort. Dauert eine Minute.</p>
+<div class="quiz" id="quiz" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="avd"><div class="in">
+<h2>Rechner: Was bringt dir das Altersvorsorgedepot?</h2>
+<p class="lead">Ab dem 1. Januar 2027 fördert der Staat ETF-Sparen für die Rente. Auf deine Einzahlungen gibt es Zulagen, bis zu 540 € im Jahr für dich und bis zu 300 € pro Kind.</p>
+<div class="calc">
+<div class="panel">
+<div class="field"><label class="f" for="a_age">Dein Alter <span class="val" id="a_age_v"></span></label><input type="range" id="a_age" min="18" max="60" value="30"></div>
+<div class="field"><label class="f" for="a_m">Dein Beitrag pro Monat <span class="val" id="a_m_v"></span></label><input type="range" id="a_m" min="10" max="300" step="5" value="150"></div>
+<div class="field"><span class="f" style="display:block;font-weight:700;font-size:15px;margin-bottom:6px">Kinder mit Kindergeld</span>
+<div class="stepper"><button type="button" id="k_minus" aria-label="Ein Kind weniger">−</button><output id="a_k">0</output><button type="button" id="k_plus" aria-label="Ein Kind mehr">+</button></div></div>
+<div class="field"><span class="f" style="display:block;font-weight:700;font-size:15px;margin-bottom:6px">Erwartete Rendite pro Jahr</span>
+<div class="seg" id="a_r"><button type="button" data-v="3" aria-pressed="false">3 % vorsichtig</button><button type="button" data-v="5" aria-pressed="true">5 % mittel</button><button type="button" data-v="7" aria-pressed="false">7 % mutig</button></div></div>
+<div class="field"><label class="f" for="a_c">Kosten des Depots pro Jahr <span class="val" id="a_c_v"></span></label><input type="range" id="a_c" min="0" max="1" step="0.05" value="0.3"></div>
+<div class="field" style="margin:0"><label class="f" for="a_s">Auszahlung ab</label><select id="a_s"><option value="65">65 Jahren</option><option value="67" selected>67 Jahren</option><option value="70">70 Jahren</option></select></div>
+</div>
+<div class="out">
+<div class="sm" style="color:#cfcfc8">Dein Depot zum Rentenstart, geschätzt</div>
+<div class="big" id="o_bal">–</div>
+<div class="sm" style="color:#cfcfc8">Das sind etwa <b class="y" id="o_pay">–</b> pro Monat bis 85, vor Steuern.</div>
+<div class="kv">
+<div><b class="y" id="o_z">–</b><span>Zulage vom Staat pro Jahr</span></div>
+<div><b id="o_q">–</b><span>Förderquote auf deinen Beitrag</span></div>
+<div><b id="o_zs">–</b><span>Zulagen insgesamt</span></div>
+<div><b id="o_plus">–</b><span>mehr als ohne Förderung</span></div>
+</div>
+<div class="stackbar" aria-hidden="true"><i id="sb1" style="background:#eeeee9"></i><i id="sb2" style="background:var(--y)"></i><i id="sb3" style="background:#8c8c86"></i></div>
+<div class="legend"><span><i style="background:#eeeee9"></i>Deine Einzahlungen</span><span><i style="background:var(--y)"></i>Zulagen</span><span><i style="background:#8c8c86"></i>Erträge</span></div>
+<p class="note" id="o_note"></p>
+</div>
+</div>
+<details style="margin-top:28px"><summary>So funktioniert die Förderung (Stand Dezember 2026)</summary><div>
+<p><b>Grundzulage:</b> 50 Cent pro Euro auf die ersten 360 € Eigenbeitrag im Jahr, danach 25 Cent pro Euro bis 1.800 €. Maximal 540 € im Jahr. Mindestbeitrag: 120 € im Jahr.</p>
+<p><b>Kinderzulage:</b> 1 € pro eingezahltem Euro, bis 300 € pro Kind und Jahr, solange es Kindergeld gibt. Sie geht an einen Elternteil.</p>
+<p><b>Berufseinsteiger-Bonus:</b> einmalig 200 €, wenn du zu Jahresbeginn unter 25 bist.</p>
+<p><b>Wer bekommt sie?</b> Rentenversicherungspflichtige, Beamte, Eltern in Erziehungszeit und neu auch Selbstständige. Bei hohem Einkommen prüft das Finanzamt, ob der Steuerabzug (bis 2.340 €) mehr bringt als die Zulage.</p>
+<p><b>Auszahlung:</b> frühestens ab 65, spätestens ab 70, als Auszahlplan mindestens bis 85 oder als lebenslange Rente. Die Auszahlungen werden mit deinem persönlichen Steuersatz versteuert.</p>
+<p class="mut sm">Grundlage: Altersvorsorgereformgesetz, verkündet im Mai 2026 (BGBl. 2026 I Nr. 156). Einzelne Verordnungen, etwa zu Kosten, sind noch in Arbeit.</p>
+</div></details>
+</div></section>
+
+<section class="band con" id="broker"><div class="in">
+<h2>Finde deinen günstigsten Broker</h2>
+<p class="lead">Ein Broker ist die App, über die du ETFs kaufst. Sag uns, wie du investierst, wir rechnen die Kosten pro Jahr aus.</p>
+<div class="bfilter">
+<div><label class="f" for="b_m">ETF-Sparplan pro Monat <span class="val" id="b_m_v"></span></label><input type="range" id="b_m" min="25" max="1000" step="25" value="100"></div>
+<div><label class="f" for="b_n">Einzelkäufe pro Jahr <span class="val" id="b_n_v"></span></label><input type="range" id="b_n" min="0" max="24" value="4"></div>
+<div><label class="f" for="b_a">Betrag pro Einzelkauf <span class="val" id="b_a_v"></span></label><input type="range" id="b_a" min="50" max="5000" step="50" value="300"></div>
+</div>
+<div class="blist" id="blist"></div>
+<p class="note">Konditionen für Neukunden laut Anbietern und Vergleichsportalen, Stand Dezember 2026, ohne Gewähr. Zinsen auf Guthaben können sich jederzeit ändern. Fremdkosten der Börse sind in den Ordergebühren enthalten, soweit der Anbieter sie pauschal ausweist.<br><b>* Werbelink:</b> Wenn du über einen markierten Link ein Depot eröffnest, erhalten wir eventuell eine Provision. Für dich ändert sich am Preis nichts.</p>
+</div></section>
+
+<section class="band" id="faq"><div class="in">
+<h2>Kurz gefragt</h2>
+<details><summary>Kann ich mit ETFs Geld verlieren?</summary><div><p>Ja. Kurzfristig können ETFs stark fallen. Wer den MSCI World in der Vergangenheit 15 Jahre oder länger gehalten hat, lag aber bisher immer im Plus. Eine Garantie für die Zukunft ist das nicht.</p></div></details>
+<details><summary>Wie viel sollte ich anlegen?</summary><div><p>Erst ein Notgroschen von drei bis sechs Monatsausgaben aufs Tagesgeld. Was danach übrig bleibt und du lange nicht brauchst, kann in ETFs. Schon 25 € im Monat sind ein guter Anfang.</p></div></details>
+<details><summary>Was passiert, wenn mein Broker pleitegeht?</summary><div><p>ETFs sind Sondervermögen. Sie gehören dir, nicht dem Broker oder der Fondsgesellschaft, und bleiben bei einer Pleite erhalten.</p></div></details>
+<details><summary>Altersvorsorgedepot oder normales Depot?</summary><div><p>Das Altersvorsorgedepot lohnt sich durch die Zulagen besonders mit Kindern und kleineren Beiträgen. Dafür ist das Geld bis mindestens 65 gebunden. Viele kombinieren beides: geförderter Teil fürs Alter, freies Depot für Flexibilität.</p></div></details>
+</div></section>
+</main>
+
+<footer class="band blk"><div class="in">
+<p style="font-size:22px;font-weight:800;margin-bottom:8px">wasist<span style="background:var(--y);color:#111;padding:0 4px">etf</span>?</p>
+<p>Alle Inhalte dienen nur der allgemeinen Information und sind keine Anlageberatung. Geldanlage ist mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals. Vergangene Wertentwicklung ist kein Hinweis auf die Zukunft.</p>
+<p class="row" style="gap:20px"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#broker">Werbehinweis</a></p>
+<p class="sm" style="color:#a9a9a2">wasistetf.de · Stand Dezember 2026. Impressum und Datenschutz folgen vor dem Livegang.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="cf" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const eur=(v,d=0)=>v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})+' €';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)};
+
+/* Scroll-Fortschritt */
+const prog=$('#prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* Logo-Fun-Facts */
+const facts=['Der erste ETF startete 1993 in den USA.','In Deutschland sparen Millionen Menschen per ETF-Sparplan.','ETF heißt Exchange Traded Fund.','Ein Welt-ETF enthält Firmen aus über 20 Ländern.','Fun Fact: Du hast gerade das Logo angetippt.'];let fi=0;
+$('#logo').addEventListener('click',()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});toast(facts[fi++%facts.length])});
+
+/* Hero-Korb */
+const regions=[['USA',64,'#111111','Apple, Microsoft, Nvidia …'],['Europa',14,'#ffe600','ASML, Nestlé, SAP …'],['Schwellenländer',10,'#8c8c86','TSMC, Tencent, Samsung …'],['Japan',5,'#e0e0da','Toyota, Sony …'],['Rest der Welt',7,'#5b5b57','Kanada, Australien, Schweiz …']];
+const tiles=[];regions.forEach(([n,w,c,e],ri)=>{const k=Math.round(w*1.5);for(let i=0;i<k;i++)tiles.push(ri)});
+const g=$('#grid');
+const draw=list=>{g.innerHTML=list.map((ri,i)=>{const r=regions[ri];return `<button class="t" style="background:${r[2]};${r[2]==='#e0e0da'?'box-shadow:inset 0 0 0 1px #b8b8b2':''}" data-r="${ri}" aria-label="${r[0]}"></button>`}).join('')};
+draw(tiles);
+$('#legend').innerHTML=regions.map(r=>`<span><i style="background:${r[2]};box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></i>${r[0]} ${r[1]} %</span>`).join('');
+g.addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;const r=regions[b.dataset.r];b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');$('#tip').textContent=`${r[0]}: rund ${r[1]} % des Korbs, z. B. ${r[3]}`});
+$('#shuffle').addEventListener('click',()=>{const s=[...tiles];for(let i=s.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s[i],s[j]]=[s[j],s[i]]}draw(s);if(!reduce)$$('.t').forEach((t,i)=>{t.style.animation=`pop .5s ${i*4}ms`});
+$('#tip').textContent='Durchgeschüttelt. Der Inhalt bleibt gleich, nur die Reihenfolge ändert sich. So ist es auch beim ETF.'});
+
+/* Zähler */
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,to=+el.dataset.count,d=+(el.dataset.dec||0),suf=el.dataset.suf||'';cio.unobserve(el);const t0=performance.now(),dur=reduce?0:1100;
+const step=t=>{const p=dur?Math.min(1,(t-t0)/dur):1,v=to*(1-Math.pow(1-p,3));el.textContent=(to>=1000?'~':'')+v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}));
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+/* ETF-Arten */
+const types=[
+['MSCI ACWI IMI (All Cap)',5,'Die breiteste Variante: wie der ACWI, aber zusätzlich mit kleinen Firmen (Small Caps). Rund 9.000 Unternehmen, mehr Streuung geht kaum.',['ca. 9.000 Firmen','inkl. kleine Firmen','maximal breit']],
+['MSCI All Country World (ACWI)',5,'Der MSCI World plus Schwellenländer: rund 2.500 Firmen aus 47 Ländern. Damit hast du die ganze Welt in einem einzigen ETF.',['ca. 2.500 Firmen','47 Länder','Ein-ETF-Lösung']],
+['MSCI World',4,'Der bekannteste Welt-Index: rund 1.300 große und mittlere Firmen aus 23 Industrieländern. Die USA machen etwa 70 % aus. Schwellenländer wie China oder Indien fehlen.',['ca. 1.300 Firmen','23 Länder','Klassiker']],
+['STOXX Europe 600',3,'Die 600 größten Firmen aus 17 europäischen Ländern, zum Beispiel Nestlé, ASML und SAP. Eine gute Ergänzung, wenn dir der US-Anteil im MSCI World zu hoch ist.',['600 Firmen','17 Länder','nur Europa']],
+['S&P 500',3,'Die 500 größten Firmen der USA, von Apple bis Coca-Cola. Sehr erfolgreich in den letzten Jahren, aber du setzt komplett auf ein Land und den US-Dollar.',['500 Firmen','nur USA']],
+['Nasdaq-100',2,'Die 100 größten Firmen der US-Technologiebörse Nasdaq, ohne Banken. Stark von Tech-Riesen wie Nvidia, Microsoft und Apple geprägt. Hohe Chancen, aber deutlich stärkere Schwankungen.',['100 Firmen','Tech-lastig','spekulativer']]];
+$('#types').innerHTML=types.map(([n,r,d,tags])=>`<details><summary>${n}<span class="risk" aria-label="Risiko-Score ${r} von 5, je mehr Punkte desto geringer das Risiko">${[1,2,3,4,5].map(i=>`<i class="${i<=r?'on':''}"></i>`).join('')}</span></summary><div><p>${d}</p>${tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">Risiko-Score ${r} von 5</span></div></details>`).join('');
+
+/* Quiz */
+const Q=[
+['Wann brauchst du das Geld voraussichtlich?',[['In weniger als 3 Jahren',0],['In 3 bis 10 Jahren',1],['Erst in über 10 Jahren',2]],'h'],
+['Dein Depot fällt in einem Monat um 30 %. Was machst du?',[['Verkaufen, bevor es schlimmer wird',0],['Nichts. Aussitzen.',1],['Nachkaufen, ist ja jetzt günstiger',2]],'r'],
+['Wie viel Aufwand möchtest du?',[['So wenig wie möglich: ein ETF, fertig',0],['Ich mag es, ein bisschen zu feintunen',1]],'e'],
+['Was soll mit den Dividenden passieren?',[['Automatisch wieder anlegen',0],['Regelmäßig auf mein Konto',1]],'d'],
+['Ist dir Nachhaltigkeit bei der Geldanlage wichtig?',[['Ja, ziemlich',1],['Ist mir nicht so wichtig',0]],'s']];
+let qi=0,ans={};const quiz=$('#quiz');
+const renderQ=()=>{const [q,opts]=Q[qi];quiz.innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="sm mut">Frage ${qi+1} von ${Q.length}</div><h3 style="font-size:clamp(22px,3vw,28px);margin-top:6px">${q}</h3><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div>${qi?'<button class="btn o" id="qback" style="margin-top:18px;min-height:44px;padding:8px 18px">Zurück</button>':''}`;
+requestAnimationFrame(()=>{const b=quiz.querySelector('.bar i');if(b)b.style.width=((qi+.0001)/Q.length*100)+'%'})};
+quiz.addEventListener('click',e=>{const o=e.target.closest('.opt');if(o){ans[Q[qi][2]]=Q[qi][1][+o.dataset.i][1];qi++;qi<Q.length?renderQ():result();return}
+if(e.target.id==='qback'){qi--;renderQ()}if(e.target.id==='qagain'){qi=0;ans={};renderQ();quiz.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}});
+const result=()=>{const sc=ans.h+ans.r;let t,why,al;
+if(ans.h===0){t='Tagesgeld oder Geldmarkt-ETF';why='Für Geld, das du in weniger als drei Jahren brauchst, sind Aktien-ETFs zu riskant. Ein Absturz kurz vor dem Ziel lässt sich nicht aussitzen.';al=[['Geldmarkt / Tagesgeld',100,'#e0e0da']]}
+else if(sc<=1){t='Welt-ETF plus Anleihen, 50 zu 50';why='Du magst es ruhig. Die Hälfte in Anleihen dämpft Schwankungen spürbar, die andere Hälfte wächst mit der Weltwirtschaft.';al=[['Welt-ETF 50 %',50,'#ffe600'],['Anleihen 50 %',50,'#e0e0da']]}
+else if(sc===2){t='Welt-ETF plus Anleihen, 70 zu 30';why='Ein guter Mittelweg: genug Aktien für Wachstum, genug Anleihen, damit du in Krisen ruhig schläfst.';al=[['Welt-ETF 70 %',70,'#ffe600'],['Anleihen 30 %',30,'#e0e0da']]}
+else if(ans.e===0){t='Ein einziger All-World-ETF';why='Lange Anlagedauer, starke Nerven, wenig Lust auf Aufwand: Ein ETF auf den FTSE All-World oder MSCI ACWI deckt Industrie- und Schwellenländer in einem Produkt ab.';al=[['All-World 100 %',100,'#ffe600']]}
+else{t='MSCI World plus Schwellenländer, 70 zu 30';why='Lange Anlagedauer, starke Nerven und Lust zu feintunen: Die Kombi aus zwei ETFs lässt dich den Schwellenländer-Anteil selbst steuern.';al=[['MSCI World 70 %',70,'#ffe600'],['Emerging Markets 30 %',30,'#8c8c86']]}
+const tips=[ans.d?'Achte auf die Variante <b>ausschüttend</b>.':'Achte auf die Variante <b>thesaurierend</b> (auch „Acc“).',ans.s?'Wähle die <b>ESG- oder SRI-Variante</b> des Index.':'Die Standard-Variante des Index reicht.','Laufende Kosten (TER) möglichst unter 0,25 %.','Fondsvolumen über 500 Mio. €, damit der ETF bleibt.'];
+quiz.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="res"><div class="sm mut">Dein Ergebnis</div><h3>${t}</h3><div class="alloc">${al.map(a=>`<div style="width:${a[1]}%;background:${a[2]}">${a[0]}</div>`).join('')}</div><p>${why}</p><ul>${tips.map(x=>`<li>${x}</li>`).join('')}</ul><p class="sm mut">Allgemeine Orientierung, keine Anlageberatung.</p><div class="row"><a class="btn y" href="#broker">Günstigsten Broker finden</a><button class="btn o" id="qagain">Nochmal</button></div></div>`;confetti()};
+renderQ();
+
+/* Konfetti */
+const cv=$('#cf'),cx=cv.getContext('2d');
+function confetti(){if(reduce)return;cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.scale(devicePixelRatio,devicePixelRatio);const cols=['#ffe600','#111','#8c8c86','#d8d8d4'];
+const P=Array.from({length:110},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,s:Math.random()*7+4,c:cols[Math.floor(Math.random()*4)],a:Math.random()*6,va:(Math.random()-.5)*.4}));
+const t0=performance.now();const f=t=>{cx.clearRect(0,0,innerWidth,innerHeight);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+if(t-t0<2200)requestAnimationFrame(f);else{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height)}};requestAnimationFrame(f)}
+
+/* Altersvorsorgedepot-Rechner */
+let kids=0,ret=5;
+const grund=E=>E<120?0:.5*Math.min(E,360)+.25*Math.max(0,Math.min(E,1800)-360);
+const calcAV=()=>{const age=+$('#a_age').value,m=+$('#a_m').value,c=+$('#a_c').value,start=+$('#a_s').value;
+$('#a_age_v').textContent=age+' Jahre';$('#a_m_v').textContent=eur(m);$('#a_c_v').textContent=c.toLocaleString('de-DE',{minimumFractionDigits:2})+' %';
+const E=m*12,yrs=Math.max(0,start-age),rm=Math.pow(1+(ret-c)/100,1/12)-1;
+const zG=grund(E),zK=E>=120?kids*Math.min(E,300):0,kidYears=Math.min(18,yrs);
+let bal=0,base=0,paid=0,zsum=0;
+for(let y=0;y<yrs;y++){for(let k=0;k<12;k++){bal=bal*(1+rm)+m;base=base*(1+rm)+m}let z=zG+(y<kidYears?zK:0)+(y===0&&age<25&&E>=120?200:0);bal+=z;zsum+=z;paid+=E}
+const n=(85-start)*12,pay=rm>0?bal*rm/(1-Math.pow(1+rm,-n)):bal/n;
+const zYear=zG+zK;
+$('#o_bal').textContent=eur(Math.round(bal/100)*100);$('#o_pay').textContent=eur(Math.round(pay));
+$('#o_z').textContent=eur(zYear);$('#o_q').textContent=E?Math.round(zYear/E*100)+' %':'–';
+$('#o_zs').textContent=eur(Math.round(zsum/100)*100);$('#o_plus').textContent='+'+eur(Math.round((bal-base)/100)*100);
+const gain=Math.max(0,bal-paid-zsum),tot=paid+zsum+gain||1;
+$('#sb1').style.width=paid/tot*100+'%';$('#sb2').style.width=zsum/tot*100+'%';$('#sb3').style.width=gain/tot*100+'%';
+const extra=[];if(E>1800)extra.push('Nur 1.800 € im Jahr sind gefördert. Dein Beitrag darüber bekommt keine Zulage.');if(age<25)extra.push('Inklusive 200 € Berufseinsteiger-Bonus.');if(kids)extra.push('Kinderzulage für höchstens 18 Jahre gerechnet.');
+$('#o_note').textContent=[...extra,`${yrs} Jahre Ansparzeit, ${(ret-c).toLocaleString('de-DE')} % Rendite nach Kosten. Vereinfachte Schätzung ohne Steuern, Inflation und Günstigerprüfung.`].join(' ')};
+['#a_age','#a_m','#a_c','#a_s'].forEach(s=>$(s).addEventListener('input',calcAV));
+$('#k_plus').addEventListener('click',()=>{kids=Math.min(6,kids+1);$('#a_k').textContent=kids;calcAV()});
+$('#k_minus').addEventListener('click',()=>{kids=Math.max(0,kids-1);$('#a_k').textContent=kids;calcAV()});
+$('#a_r').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ret=+b.dataset.v;$$('#a_r button').forEach(x=>x.setAttribute('aria-pressed',x===b));calcAV()});
+calcAV();
+
+/* Broker-Vergleich – Affiliate-Links sind PLATZHALTER */
+const B=[
+{n:'Trade Republic',fee:a=>1,feeTxt:'1 € pro Order',zins:'2,25 %',av:'zertifiziert',pro:'Sehr einfache App, 24/7 Support-Chat',aff:'#aff-traderepublic'},
+{n:'Scalable Capital (Free)',fee:a=>.99,feeTxt:'0,99 € pro Order',zins:'2,6 %',av:'zertifiziert',pro:'Eigene Banklizenz, riesige ETF-Auswahl',aff:'#aff-scalable'},
+{n:'Smartbroker+',fee:a=>a>=500?0:1,feeTxt:'0 € ab 500 €, sonst 1 €',zins:'2,25 %',av:'angekündigt',pro:'Viele Börsenplätze, auch Xetra',aff:'#aff-smartbroker'},
+{n:'Traders Place',fee:a=>a>=500?0:1,feeTxt:'0 € ab 500 €, sonst 1 €',zins:'2,25 %',av:'angekündigt',pro:'Neukundenbonus, fast alle Sparpläne gratis',aff:'#aff-tradersplace'},
+{n:'finanzen.net zero',fee:a=>a>=500?0:1,feeTxt:'0 € ab 500 €, sonst 1 €',zins:'–',av:'angekündigt',pro:'Schlicht, auch Kinderdepot',aff:'#aff-zero'},
+{n:'Trading 212',fee:a=>0,feeTxt:'0 € pro Order',zins:'2,8 %',av:'angekündigt',pro:'Gratis-Orders, „Pies“ mit Rebalancing',aff:'#aff-trading212'}];
+const pz=s=>s==='–'?0:parseFloat(s.replace(',','.'));
+const calcB=()=>{const m=+$('#b_m').value,n=+$('#b_n').value,a=+$('#b_a').value;
+$('#b_m_v').textContent=eur(m);$('#b_n_v').textContent=n+'×';$('#b_a_v').textContent=eur(a);
+const list=B.map(b=>({...b,cost:n*b.fee(a)})).sort((x,y)=>x.cost-y.cost||pz(y.zins)-pz(x.zins));
+const prev=new Map($$('.br').map(el=>[el.dataset.n,el.getBoundingClientRect().top]));
+$('#blist').innerHTML=list.map((b,i)=>`<article class="br${i===0?' win':''}" data-n="${b.n}"><div class="rk">${i+1}</div><div><h3>${b.n}${i===0?'<span class="win-badge">Günstigster für dich</span>':''}</h3><span class="sm mut">${b.pro}</span></div><div class="c"><b>${eur(b.cost,2)}</b><span>Kosten pro Jahr · Sparplan 0 €</span></div><div class="c z"><b>${b.zins}</b><span>Zins aufs Guthaben · AV-Depot: ${b.av}</span></div><div class="go"><a class="btn${i===0?' y':''}" href="${b.aff}" rel="sponsored nofollow noopener" target="_blank" data-aff="${b.n}">Zum Depot*</a><span class="ad">Werbelink</span></div></article>`).join('');
+if(!reduce)$$('.br').forEach(el=>{const p=prev.get(el.dataset.n);if(p==null)return;const d=p-el.getBoundingClientRect().top;if(!d)return;el.style.transition='none';el.style.transform=`translateY(${d}px)`;requestAnimationFrame(()=>{el.style.transition='';el.style.transform=''})})};
+['#b_m','#b_n','#b_a'].forEach(s=>$(s).addEventListener('input',calcB));
+$('#blist').addEventListener('click',e=>{const a=e.target.closest('[data-aff]');if(!a)return;e.preventDefault();toast(`Platzhalter: Hier kommt dein Partner-Link zu ${a.dataset.aff} hin.`)});
+calcB();
+
+$$('a[href="#impressum"],a[href="#datenschutz"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Kommt vor dem Livegang: Impressum und Datenschutzerklärung.')}));
+}
+</script>
+</body>
+</html>
