@@ -12,7 +12,7 @@
   // Kontaktformular: Versand über Cloudflare Email Service
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
-    "MAIL_TO": "support@wasistetf.de",
+    "MAIL_TO": "jonaszeiler@proton.me",
     "MAIL_FROM": "kontakt@wasistetf.de"
   }
 }
