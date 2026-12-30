@@ -5,5 +5,5 @@ Kontaktformular: `public/kontakt.html` → `POST /api/kontakt` in `src/worker.js
 Deployment: Cloudflare Workers (Static Assets) per Git-Verbindung. Build-Befehl leer, Deploy-Befehl `npx wrangler deploy`, Konfiguration in `wrangler.jsonc`.
 Jeder Push auf `main` geht automatisch live.
 
-- Affiliate-Links in `public/index.html` (Array `B`, Feld `aff`) sind noch Platzhalter (`#aff-...`).
+- Broker-Links in `public/index.html` (Array `B`, Feld `url`) führen direkt zu den Anbietern. Bei Partnerlinks müssen Kennzeichnung („Werbelink“), Impressum und Datenschutz wieder ergänzt werden.
 - Impressum und Datenschutz fehlen noch und müssen vor dem Livegang ergänzt werden.
